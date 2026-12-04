@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Móviles - Tercera Compañía "Sajonia"</title>
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Iconos FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Chart.js para gráficos interactivos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --celeste-bg: #e6f4fb;
+      --celeste-soft: #f2f9fd;
+      --celeste-main: #009fe3;
+      --celeste-dark: #0077b6;
+      --celeste-border: #bae3f7;
+      --texto-oscuro: #102a43;
+      --texto-suave: #486581;
+      --blanco: #ffffff;
+      --sombra: 0 6px 18px rgba(0, 119, 182, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--celeste-bg) 0%, #f7fbfe 100%);
+      color: var(--texto-oscuro);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Encabezado superior con tema celeste y logo a la izquierda */
+    header {
+      background: linear-gradient(90deg, #dff2fc 0%, #ffffff 55%, #dff2fc 100%);
+      border-bottom: 3px solid var(--celeste-main);
+      box-shadow: 0 3px 12px rgba(0, 159, 227, 0.12);
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-wrapper {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blanco);
+      border-radius: 14px;
+      padding: 4px;
+      border: 2px solid var(--celeste-border);
+      box-shadow: 0 2px 8px rgba(0, 119, 182, 0.1);
+      overflow: hidden;
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--celeste-dark);
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .brand-text p {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      font-weight: 600;
+    }
+
+    .badge-lema {
+      background-color: var(--celeste-main);
+      color: var(--blanco);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0, 159, 227, 0.25);
+      white-space: nowrap;
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 980px;
+      width: 100%;
+      margin: 28px auto 40px;
+      padding: 0 18px;
+      flex: 1;
+    }
+
+    .panel-titulo {
+      background-color: var(--blanco);
+      border-left: 5px solid var(--celeste-main);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--sombra);
+    }
+
+    .panel-titulo h2 {
+      font-size: 1.2rem;
+      color: var(--celeste-dark);
+      margin-bottom: 4px;
+      font-weight: 800;
+    }
+
+    .panel-titulo p {
+      font-size: 0.92rem;
+      color: var(--texto-suave);
+    }
+
+    /* Lista de tarjetas de móviles (Botón + Imagen al lado) */
+    .moviles-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .movil-card {
+      background-color: var(--blanco);
+      border: 2px solid var(--celeste-border);
+      border-radius: 16px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--sombra);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .movil-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--celeste-main);
+      box-shadow: 0 10px 24px rgba(0, 159, 227, 0.18);
+    }
+
+    .movil-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .btn-movil {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--celeste-main) 0%, var(--celeste-dark) 100%);
+      color: var(--blanco);
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 800;
+      padding: 14px 32px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      min-width: 210px;
+      box-shadow: 0 4px 12px rgba(0, 119, 182, 0.25);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-movil:hover {
+      background: linear-gradient(135deg, #14b1f5 0%, #00649b 100%);
+      transform: scale(1.02);
+    }
+
+    .btn-movil:active {
+      transform: scale(0.99);
+    }
+
+    .movil-desc {
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+      font-weight: 500;
+      padding-left: 4px;
+    }
+
+    /* Contenedor de imagen al lado del botón */
+    .movil-img-box {
+      width: 240px;
+      height: 145px;
+      background-color: var(--celeste-soft);
+      border: 1.5px solid var(--celeste-border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .movil-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+
+    .movil-card:hover .movil-img-box img {
+      transform: scale(1.05);
+    }
+
+    /* =====================================================================
+       SECCIÓN INFERIOR: GRÁFICO MENSUAL DE PLANILLA DE COMBUSTIBLE
+       ===================================================================== */
+    .chart-section {
+      background-color: var(--blanco);
+      border: 2px solid var(--celeste-border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--sombra);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--celeste-bg);
+    }
+
+    .chart-title-group h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--celeste-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chart-title-group p {
+      font-size: 0.86rem;
+      color: var(--texto-suave);
+      margin-top: 3px;
+    }
+
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .month-picker-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--celeste-soft);
+      border: 1.5px solid var(--celeste-main);
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
+
+    .month-picker-box label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--celeste-dark);
+    }
+
+    .month-picker-box input[type="month"] {
+      border: none;
+      background: transparent;
+      color: var(--texto-oscuro);
+      font-weight: 700;
+      font-size: 0.88rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .btn-secondary-celeste {
+      background-color: var(--celeste-bg);
+      color: var(--celeste-dark);
+      border: 1.5px solid var(--celeste-main);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary-celeste:hover {
+      background-color: #cdebfa;
+    }
+
+    .csv-config-panel {
+      display: none;
+      background-color: var(--celeste-soft);
+      border: 1.5px dashed var(--celeste-main);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .csv-config-panel.active {
+      display: block;
+    }
+
+    .csv-config-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .csv-config-row input {
+      flex: 1;
+      min-width: 240px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--celeste-border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background-color: var(--blanco);
+      color: var(--texto-oscuro);
+      outline: none;
+    }
+
+    .csv-config-row input:focus {
+      border-color: var(--celeste-main);
+    }
+
+    .btn-aplicar-csv {
+      background: linear-gradient(135deg, var(--celeste-main) 0%, var(--celeste-dark) 100%);
+      color: var(--blanco);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--celeste-bg);
+      color: var(--celeste-dark);
+      font-weight: 700;
+      border: 1px solid var(--celeste-border);
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background-color: var(--celeste-soft);
+      border: 1.5px solid var(--celeste-border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .empty-chart-msg {
+      display: none;
+      position: absolute;
+      inset: 14px;
+      background-color: rgba(242, 249, 253, 0.94);
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      color: var(--texto-suave);
+      gap: 8px;
+    }
+
+    .empty-chart-msg.visible {
+      display: flex;
+    }
+
+    .summary-table-wrap {
+      margin-top: 18px;
+      overflow-x: auto;
+      border: 1.5px solid var(--celeste-border);
+      border-radius: 12px;
+    }
+
+    table.resumen-tabla {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background-color: var(--blanco);
+    }
+
+    table.resumen-tabla th {
+      background-color: var(--celeste-bg);
+      color: var(--celeste-dark);
+      font-weight: 800;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 2px solid var(--celeste-border);
+      white-space: nowrap;
+    }
+
+    table.resumen-tabla td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2f1f8;
+      color: var(--texto-oscuro);
+    }
+
+    table.resumen-tabla tr:last-child td {
+      border-bottom: none;
+      font-weight: 800;
+      background-color: var(--celeste-soft);
+    }
+
+    /* Mensaje toast sin alert() */
+    .toast-msg {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background-color: var(--celeste-dark);
+      color: var(--blanco);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 119, 182, 0.3);
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      background-color: #dff2fc;
+      border-top: 2px solid var(--celeste-border);
+    }
+
+    @media (max-width: 640px) {
+      .movil-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .movil-left {
+        align-items: center;
+      }
+
+      .btn-movil {
+        width: 100%;
+      }
+
+      .movil-img-box {
+        width: 100%;
+        height: 160px;
+      }
+
+      .badge-lema {
+        display: none;
+      }
+
+      .canvas-container {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO CON LOGO EN LA PARTE SUPERIOR IZQUIERDA -->
+  <header>
+    <div class="header-container">
+      <div class="brand-left">
+        <div class="logo-wrapper">
+          <img
+            src="logo.png"
+            alt="Escudo Tercera Compañía Sajonia"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-weight:900; color:#0077b6; font-size:1.2rem;">
+            K3
+          </div>
+        </div>
+        <div class="brand-text">
+          <h1>Tercera Compañía "Sajonia"</h1>
+          <p>Sistema de Control de Unidades Móviles &bull; K3</p>
+        </div>
+      </div>
+      <span class="badge-lema">Vida por Vidas</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- MENÚ PRINCIPAL DE BOTONES E IMÁGENES AL LADO -->
+    <section>
+      <div class="panel-titulo">
+        <h2>Seleccione el Móvil a Controlar</h2>
+        <p>Presione el botón correspondiente para acceder a la planilla de control diario.</p>
+      </div>
+
+      <div class="moviles-grid">
+        <!-- AB-33 -> Redirige a https://tercera.org.py/control-AB33/ -->
+        <div class="movil-card">
+          <div class="movil-left">
+            <a href="https://tercera.org.py/control-AB33/" class="btn-movil">
+              AB-33
+            </a>
+            <span class="movil-desc">Auto Bomba &bull; Vehículo de Incendio (3200 Lts)</span>
+          </div>
+          <div class="movil-img-box">
+            <img src="AB33.jpg" alt="Móvil AB-33" onerror="this.src='https://placehold.co/240x145/e6f4fb/0077b6?text=AB-33'" />
+          </div>
+        </div>
+
+        <!-- AB-34 -> Sin redirección por el momento -->
+        <div class="movil-card">
+          <div class="movil-left">
+            <a href="#" onclick="return false;" class="btn-movil">
+              AB-34
+            </a>
+            <span class="movil-desc">Auto Bomba &bull; Unidad de Primera Respuesta</span>
+          </div>
+          <div class="movil-img-box">
+            <img src="AB-34.JPG.jpeg" alt="Móvil AB-34" onerror="this.src='https://placehold.co/240x145/e6f4fb/0077b6?text=AB-34'" />
+          </div>
+        </div>
+
+        <!-- AR-32 -> Sin redirección por el momento -->
+        <div class="movil-card">
+          <div class="movil-left">
+            <a href="#" onclick="return false;" class="btn-movil">
+              AR-32
+            </a>
+            <span class="movil-desc">Auto Rescate &bull; Vehículo de Rescate Pesado</span>
+          </div>
+          <div class="movil-img-box">
+            <img src="AR.jpg" alt="Móvil AR-32" onerror="this.src='https://placehold.co/240x145/e6f4fb/0077b6?text=AR-32'" />
+          </div>
+        </div>
+
+        <!-- AT-31 -> Redirige a https://tercera.org.py/control-AT31/ -->
+        <div class="movil-card">
+          <div class="movil-left">
+            <a href="https://tercera.org.py/control-AT31/" class="btn-movil">
+              AT-31
+            </a>
+            <span class="movil-desc">Auto Tanque &bull; Abastecimiento (8000 Lts)</span>
+          </div>
+          <div class="movil-img-box">
+            <img src="AT.jpg" alt="Móvil AT-31" onerror="this.src='https://placehold.co/240x145/e6f4fb/0077b6?text=AT-31'" />
+          </div>
+        </div>
+
+        <!-- X-3 -> Sin redirección por el momento -->
+        <div class="movil-card">
+          <div class="movil-left">
+            <a href="#" onclick="return false;" class="btn-movil">
+              X-3
+            </a>
+            <span class="movil-desc">Móvil X-03 &bull; Escala Mecánica (24 Mts)</span>
+          </div>
+          <div class="movil-img-box">
+            <img src="x3.jpg" alt="Móvil X-03" onerror="this.src='https://placehold.co/240x145/e6f4fb/0077b6?text=X-03'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO INFERIOR GENERADO DESDE PLANILLA DE COMBUSTIBLE -->
+    <section class="chart-section" aria-label="Gráfico mensual de servicios y móviles">
+      <div class="chart-header">
+        <div class="chart-title-group">
+          <h3>
+            <i class="fa-solid fa-chart-column" style="color: var(--celeste-main);"></i>
+            Tipos de Servicios y Móviles por Mes
+          </h3>
+          <p>Cantidad de servicios por motivo y salidas de cada unidad en el mes seleccionado (automático al mes actual).</p>
+        </div>
+
+        <div class="chart-controls">
+          <div class="month-picker-box">
+            <label for="monthSelector"><i class="fa-regular fa-calendar"></i> Mes:</label>
+            <input type="month" id="monthSelector" onchange="handleMonthChange()" />
+          </div>
+
+          <button type="button" class="btn-secondary-celeste" onclick="resetToCurrentMonth()" title="Volver al mes actual">
+            <i class="fa-solid fa-rotate-left"></i> Mes Actual
+          </button>
+
+          <button type="button" class="btn-secondary-celeste" onclick="toggleCsvPanel()">
+            <i class="fa-solid fa-link"></i> Conectar Sheets CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel opcional para enlazar la URL CSV publicada de Planilla_de_Combustible -->
+      <div id="csvConfigPanel" class="csv-config-panel">
+        <strong style="font-size: 0.86rem; color: var(--celeste-dark);">
+          URL CSV de <code>Planilla_de_Combustible</code> (Google Sheets &rarr; Archivo &rarr; Compartir &rarr; Publicar en la web &rarr; CSV):
+        </strong>
+        <div class="csv-config-row">
+          <input
+            type="url"
+            id="csvUrlInput"
+            placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
+          />
+          <button type="button" class="btn-aplicar-csv" onclick="applyCsvUrl()">
+            Cargar Planilla
+          </button>
+          <button type="button" class="btn-secondary-celeste" onclick="useDemoData()">
+            Usar datos de muestra
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de estado del origen de datos y total mensual -->
+      <div class="status-pill-row">
+        <span id="dataSourceBadge" class="status-badge">
+          <i class="fa-solid fa-database"></i> Sincronizado con Planilla_de_Combustible (Google Sheets)
+        </span>
+        <span id="monthSummaryBadge" class="status-badge">
+          Total servicios en el mes: 0
+        </span>
+      </div>
+
+      <!-- Contenedor del Gráfico Chart.js -->
+      <div class="canvas-container">
+        <canvas id="fleetServicesChart"></canvas>
+        <div id="emptyChartMsg" class="empty-chart-msg">
+          <i class="fa-regular fa-calendar-xmark" style="font-size: 2rem; color: var(--celeste-main);"></i>
+          <strong style="color: var(--celeste-dark);">No hay servicios registrados en el mes seleccionado</strong>
+          <span style="font-size: 0.84rem;">Al ingresar nuevos registros del mes en la planilla, el gráfico se actualizará automáticamente.</span>
+        </div>
+      </div>
+
+      <!-- Tabla resumen numérica debajo del gráfico -->
+      <div class="summary-table-wrap">
+        <table class="resumen-tabla">
+          <thead>
+            <tr>
+              <th>Tipo de Servicio</th>
+              <th>Total Servicios</th>
+              <th>AB-33</th>
+              <th>AB-34</th>
+              <th>AR-32</th>
+              <th>AT-31</th>
+              <th>X-3</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Tercera Compañía "Sajonia" &bull; Cuerpo de Bomberos Voluntarios del Paraguay &bull; tercera.org.py
+  </footer>
+
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE MÓVILES Y DATOS DE PLANILLA_DE_COMBUSTIBLE
+    // =========================================================================
+    const MOVILES = ['AB-33', 'AB-34', 'AR-32', 'AT-31', 'X-3'];
+    const STORAGE_CSV_KEY = 'sajonia_planilla_combustible_csv_url';
+
+    // Registros de muestra estructurados como Hoja 1 de Planilla_de_Combustible
+    // (Timestamp, Movil, C.I, Lugar de Salida, Lugar de destino, Km Salida, Km Llegada, Motivo de Viaje)
+    // =========================================================================
+    // CATÁLOGO OFICIAL DE CÓDIGOS (10.28 A 10.74) Y NORMALIZACIÓN DE MOTIVOS
+    // =========================================================================
+    const CATALOGO_CODIGOS = {
+      '10.28': '10.28 - Alimentos',
+      '10.29': '10.29 - Personal rentado',
+      '10.30': '10.30 - Conductor',
+      '10.31': '10.31 - Oficial o BVC a cargo',
+      '10.32': '10.32 - Cantidad de tripulantes',
+      '10.33': '10.33 - Recarga de agua',
+      '10.34': '10.34 - Recarga de combustible',
+      '10.35': '10.35 - Denunciante',
+      '10.40': '10.40 - Incendio estructural',
+      '10.41': '10.41 - Accidente',
+      '10.42': '10.42 - Persona atrapada en...',
+      '10.43': '10.43 - Servicios diversos',
+      '10.44': '10.44 - Herido, accidentado',
+      '10.45': '10.45 - Cadáver',
+      '10.46': '10.46 - Pre-informe',
+      '10.47': '10.47 - Ampliación del informe',
+      '10.48': '10.48 - Informe final',
+      '10.49': '10.49 - Traslado de herido, accidentado, enfermo',
+      '10.50': '10.50 - 10.49 con responsable',
+      '10.51': '10.51 - Asistencia',
+      '10.52': '10.52 - Verificación / Búsqueda de 10.44',
+      '10.53': '10.53 - Intento de suicidio',
+      '10.54': '10.54 - Pelea o disturbio en el lugar',
+      '10.55': '10.55 - Fuga de gas',
+      '10.56': '10.56 - Derrame de productos químicos y/o combustible',
+      '10.57': '10.57 - Derrumbe',
+      '10.58': '10.58 - Amenaza de bomba',
+      '10.60': '10.60 - Evacuación aero-médica MEDAVAC',
+      '10.61': '10.61 - Socorro aeronáutico',
+      '10.69': '10.69 - Diríjase con extrema precaución',
+      '10.70': '10.70 - Urgente. Sin demora',
+      '10.71': '10.71 - Sin urgencia. Normal',
+      '10.72': '10.72 - Pequeña magnitud',
+      '10.73': '10.73 - Mediana magnitud',
+      '10.74': '10.74 - Gran magnitud'
+    };
+
+    function formatMotivoLabel(rawMotivo) {
+      if (!rawMotivo) return 'Sin especificar';
+      const trimmed = String(rawMotivo).trim();
+      const lower = trimmed.toLowerCase();
+
+      if (lower.includes('carga de combustible')) {
+        return CATALOGO_CODIGOS['10.34'];
+      }
+      if (lower.includes('compra de 10.28')) {
+        return CATALOGO_CODIGOS['10.28'];
+      }
+
+      const normalized = trimmed.replace(/:/g, '.');
+      const codeMatch = normalized.match(/\b(10\.\d{2})\b/);
+      if (codeMatch && CATALOGO_CODIGOS[codeMatch[1]]) {
+        return CATALOGO_CODIGOS[codeMatch[1]];
+      }
+
+      return trimmed;
+    }
+
+    const DEFAULT_SHEETS_CSV_URL = '';
+    const AUTO_REFRESH_MS = 300000; // Actualización automática cada 5 minutos
+
+    // Registros de Planilla_de_Combustible (Hoja 1) hasta el 3/12/2026
+    const LIVE_SHEETS_FALLBACK_ROWS = [
+      { timestamp: '16/11/2026 04:11:05', movil: 'AB-34', motivo: 'Sin especificar' },
+      { timestamp: '16/11/2026 04:58:50', movil: 'AT-31', motivo: '10:51' },
+      { timestamp: '16/11/2026 09:01:50', movil: 'AT-31', motivo: '10.41' },
+      { timestamp: '16/11/2026 18:27:43', movil: 'AT-31', motivo: '10.41' },
+      { timestamp: '17/11/2026 07:47:43', movil: 'AT-31', motivo: '10.43' },
+      { timestamp: '18/11/2026 05:59:39', movil: 'AT-31', motivo: '10.43' },
+      { timestamp: '19/11/2026 17:29:04', movil: 'AR-32', motivo: '10.41' },
+      { timestamp: '19/11/2026 21:28:56', movil: 'AR-32', motivo: '10.40' },
+      { timestamp: '19/11/2026 21:29:47', movil: 'AT-31', motivo: '10.40' },
+      { timestamp: '19/11/2026 23:17:29', movil: 'AT-31', motivo: '10.40' },
+      { timestamp: '19/11/2026 23:17:30', movil: 'AR-32', motivo: '10.40' },
+      { timestamp: '20/11/2026 04:21:56', movil: 'AT-31', motivo: '10.43' },
+      { timestamp: '20/11/2026 07:29:18', movil: 'AT-31', motivo: '10.43' },
+      { timestamp: '20/11/2026 13:49:24', movil: 'AT-31', motivo: '10.41' },
+      { timestamp: '21/11/2026 04:40:46', movil: 'AR-32', motivo: '10.51' },
+      { timestamp: '21/11/2026 07:13:02', movil: 'AT-31', motivo: '10.40' },
+      { timestamp: '21/11/2026 10:40:17', movil: 'AR-32', motivo: '10.41' },
+      { timestamp: '21/11/2026 13:12:51', movil: 'AR-32', motivo: '10.41' },
+      { timestamp: '21/11/2026 20:01:26', movil: 'AT-31', motivo: '10.43' },
+      { timestamp: '22/11/2026 11:42:04', movil: 'AR-32', motivo: 'Otros: Compra de 10.28' },
+      { timestamp: '22/11/2026 16:57:58', movil: 'AR-32', motivo: '10.41' },
+      { timestamp: '23/11/2026 13:04:11', movil: 'AR-32', motivo: '10.43' },
+      { timestamp: '24/11/2026 06:39:21', movil: 'AR-32', motivo: 'Otros: Carga de combustible' },
+      { timestamp: '24/11/2026 06:39:58', movil: 'AR-32', motivo: '10.43' },
+      { timestamp: '25/11/2026 07:58:16', movil: 'AT-31', motivo: '10.43' },
+      { timestamp: '26/11/2026 12:03:06', movil: 'AT-31', motivo: '10.43' },
+      { timestamp: '26/11/2026 12:56:34', movil: 'AR-32', motivo: '10.51' },
+      { timestamp: '26/11/2026 14:14:50', movil: 'AR-32', motivo: '10.43' },
+      { timestamp: '27/11/2026 04:35:20', movil: 'AB-33', motivo: '10.43' },
+      { timestamp: '27/11/2026 09:29:58', movil: 'AB-33', motivo: '10.43' },
+      { timestamp: '27/11/2026 12:43:29', movil: 'AB-33', motivo: '10.40' },
+      { timestamp: '27/11/2026 15:00:45', movil: 'AB-33', motivo: '10.43' },
+      { timestamp: '27/11/2026 15:49:48', movil: 'AB-33', motivo: '10.51' },
+      { timestamp: '28/11/2026 19:21:16', movil: 'AB-33', motivo: '10.43' },
+      { timestamp: '28/11/2026 19:22:06', movil: 'AB-33', motivo: 'Otros: 10.42 ascensor' },
+      { timestamp: '29/11/2026 20:45:26', movil: 'AB-33', motivo: '10.51' },
+      { timestamp: '30/11/2026 02:00:49', movil: 'AB-33', motivo: '10.41' },
+      { timestamp: '30/11/2026 05:35:44', movil: 'AB-33', motivo: '10.41' },
+      { timestamp: '30/11/2026 07:34:29', movil: 'AB-33', motivo: '10.41' },
+      { timestamp: '30/11/2026 15:07:59', movil: 'AB-33', motivo: '10.51' },
+      { timestamp: '01/12/2026 02:21:19', movil: 'AB-33', motivo: '10.41' },
+      { timestamp: '01/12/2026 08:09:16', movil: 'X-3',  motivo: '10.43' },
+      { timestamp: '01/12/2026 09:00:04', movil: 'AB-33', motivo: '10.41' },
+      { timestamp: '01/12/2026 16:08:56', movil: 'AB-33', motivo: '10.51' },
+      { timestamp: '02/12/2026 05:12:09', movil: 'AB-33', motivo: '10.43' },
+      { timestamp: '02/12/2026 09:26:50', movil: 'AB-33', motivo: '10.43' },
+      { timestamp: '02/12/2026 11:50:57', movil: 'AB-33', motivo: '10.43' },
+      { timestamp: '02/12/2026 13:50:12', movil: 'AB-33', motivo: '10.51' },
+      { timestamp: '03/12/2026 14:06:12', movil: 'AB-33', motivo: '10.51' },
+      { timestamp: '03/12/2026 14:08:08', movil: 'AB-33', motivo: '10.41' },
+      { timestamp: '03/12/2026 14:44:51', movil: 'AB-33', motivo: '10.41' }
+    ];
+
+    function getActiveSheetsUrl() {
+      const saved = localStorage.getItem(STORAGE_CSV_KEY);
+      if (saved && saved.trim()) return saved.trim();
+      if (DEFAULT_SHEETS_CSV_URL && DEFAULT_SHEETS_CSV_URL.trim()) return DEFAULT_SHEETS_CSV_URL.trim();
+      return '';
+    }
+
+    let allRows = [...LIVE_SHEETS_FALLBACK_ROWS];
+    let chartInstance = null;
+    let lastKnownMonth = getCurrentYearMonth();
+
+    // Obtiene el mes actual en formato YYYY-MM según la zona horaria local
+    function getCurrentYearMonth() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      return `${year}-${month}`;
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = text;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // Normaliza nombres de móviles (por ejemplo X-03 -> X-3)
+    function normalizeMovil(rawMovil) {
+      const clean = (rawMovil || '').trim().toUpperCase();
+      if (clean === 'X-03' || clean === 'X03' || clean === 'X3') return 'X-3';
+      return clean;
+    }
+
+    // Parsea fechas en formatos YYYY-MM-DD, DD/MM/YYYY HH:mm:ss o MM/DD/YYYY
+    function extractYearMonth(rawDate) {
+      if (!rawDate) return '';
+      const str = String(rawDate).trim();
+
+      // ISO: 2026-11-25...
+      const isoMatch = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (isoMatch) {
+        return `${isoMatch[1]}-${String(isoMatch[2]).padStart(2, '0')}`;
+      }
+
+      // Latino / Sheets: 25/11/2026 15:20:00
+      const latMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (latMatch) {
+        const dayOrMonth1 = parseInt(latMatch[1], 10);
+        const monthOrDay2 = parseInt(latMatch[2], 10);
+        const year = latMatch[3];
+        // En Paraguay se usa DD/MM/YYYY; si el 2do valor es > 12 sería MM/DD/YYYY
+        const month = monthOrDay2 > 12 ? dayOrMonth1 : monthOrDay2;
+        return `${year}-${String(month).padStart(2, '0')}`;
+      }
+
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime())) {
+        return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}`;
+      }
+      return '';
+    }
+
+    // =========================================================================
+    // PARSER CSV PARA GOOGLE SHEETS
+    // =========================================================================
+    function parseCsvText(csvText) {
+      const lines = csvText
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0);
+
+      if (lines.length < 2) return [];
+
+      // Detecta delimitador coma o punto y coma
+      const delimiter = lines[0].includes(';') && !lines[0].includes(',') ? ';' : ',';
+
+      function splitCsvLine(line) {
+        const result = [];
+        let current = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              current += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === delimiter && !inQuotes) {
+            result.push(current.trim());
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+        result.push(current.trim());
+        return result;
+      }
+
+      const headers = splitCsvLine(lines[0]).map((h) => h.toLowerCase());
+      const tsIdx = headers.findIndex((h) => h.includes('timestamp') || h.includes('fecha'));
+      const movilIdx = headers.findIndex((h) => h.includes('movil') || h.includes('móvil') || h.includes('unidad'));
+      const motivoIdx = headers.findIndex((h) => h.includes('motivo') || h.includes('servicio') || h.includes('tipo'));
+
+      const parsedRows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitCsvLine(lines[i]);
+        const timestamp = cols[tsIdx >= 0 ? tsIdx : 0] || '';
+        const movil = normalizeMovil(cols[movilIdx >= 0 ? movilIdx : 1] || '');
+        const motivo = (cols[motivoIdx >= 0 ? motivoIdx : cols.length - 1] || '').trim();
+
+        if (timestamp && motivo) {
+          parsedRows.push({ timestamp, movil, motivo: formatMotivoLabel(motivo) });
+        }
+      }
+      return parsedRows;
+    }
+
+    async function loadCsvFromUrl(url, showNotification = true) {
+      if (!url) return;
+      try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) throw new Error('Error HTTP');
+        const text = await response.text();
+        const rows = parseCsvText(text);
+
+        if (rows.length === 0) {
+          showToast('El CSV no contiene filas válidas.');
+          return;
+        }
+
+        allRows = rows;
+        document.getElementById('dataSourceBadge').innerHTML =
+          `<i class="fa-solid fa-cloud-arrow-down"></i> Conectado a Planilla_de_Combustible (${rows.length} registros)`;
+        updateChartAndTable();
+        if (showNotification) {
+          showToast('Datos actualizados desde Google Sheets.');
+        }
+      } catch (err) {
+        if (showNotification) {
+          showToast('No se pudo leer la URL CSV. Verifique que esté publicada en la web.');
+        }
+      }
+    }
+
+    function toggleCsvPanel() {
+      document.getElementById('csvConfigPanel').classList.toggle('active');
+    }
+
+    function applyCsvUrl() {
+      const url = document.getElementById('csvUrlInput').value.trim();
+      if (!url) {
+        showToast('Ingrese una URL CSV válida.');
+        return;
+      }
+      localStorage.setItem(STORAGE_CSV_KEY, url);
+      loadCsvFromUrl(url, true);
+    }
+
+    function useDemoData() {
+      localStorage.removeItem(STORAGE_CSV_KEY);
+      document.getElementById('csvUrlInput').value = '';
+      allRows = [...LIVE_SHEETS_FALLBACK_ROWS];
+      document.getElementById('dataSourceBadge').innerHTML =
+        `<i class="fa-solid fa-database"></i> Datos de muestra (Planilla_de_Combustible)`;
+      updateChartAndTable();
+      showToast('Mostrando datos de muestra.');
+    }
+
+    // =========================================================================
+    // CÁLCULO MENSUAL Y RENDERIZADO DEL GRÁFICO CHART.JS
+    // =========================================================================
+    function buildMonthlySummary(yearMonth) {
+      const monthRows = allRows.filter((row) => extractYearMonth(row.timestamp) === yearMonth);
+
+      // Agrupa por tipo de servicio (Motivo de Viaje)
+      const mapByService = new Map();
+      let totalServicesInMonth = 0;
+
+      monthRows.forEach((row) => {
+        const service = formatMotivoLabel(row.motivo);
+        if (!mapByService.has(service)) {
+          const unitCounts = {};
+          MOVILES.forEach((m) => (unitCounts[m] = 0));
+          mapByService.set(service, {
+            service,
+            total: 0,
+            units: unitCounts
+          });
+        }
+        const entry = mapByService.get(service);
+        entry.total += 1;
+        totalServicesInMonth += 1;
+        if (MOVILES.includes(row.movil)) {
+          entry.units[row.movil] += 1;
+        }
+      });
+
+      const sortedServices = Array.from(mapByService.values()).sort((a, b) => b.total - a.total);
+      return { sortedServices, totalServicesInMonth };
+    }
+
+    function updateChartAndTable() {
+      const selectedMonth = document.getElementById('monthSelector').value || getCurrentYearMonth();
+      const { sortedServices, totalServicesInMonth } = buildMonthlySummary(selectedMonth);
+
+      document.getElementById('monthSummaryBadge').textContent =
+        `Total servicios en ${selectedMonth}: ${totalServicesInMonth}`;
+
+      const emptyMsg = document.getElementById('emptyChartMsg');
+      const tbody = document.getElementById('summaryTableBody');
+
+      if (sortedServices.length === 0) {
+        emptyMsg.classList.add('visible');
+        if (chartInstance) {
+          chartInstance.destroy();
+          chartInstance = null;
+        }
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align:center; color: var(--texto-suave);">
+              Sin registros en el mes seleccionado (${selectedMonth}).
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      emptyMsg.classList.remove('visible');
+
+      const labels = sortedServices.map((item) => item.service);
+      const totalData = sortedServices.map((item) => item.total);
+
+      const unitColors = {
+        'AB-33': '#0055ff',
+        'AB-34': '#00c853',
+        'AR-32': '#ffd600',
+        'AT-31': '#ff1744',
+        'X-3':   '#aa00ff'
+      };
+
+      const datasets = [
+        {
+          label: 'Total Servicios',
+          data: totalData,
+          backgroundColor: 'rgba(0, 119, 182, 0.22)',
+          borderColor: '#0077b6',
+          borderWidth: 2,
+          borderRadius: 6
+        },
+        ...MOVILES.map((movil) => ({
+          label: movil,
+          data: sortedServices.map((item) => item.units[movil]),
+          backgroundColor: unitColors[movil],
+          borderColor: unitColors[movil],
+          borderWidth: 1,
+          borderRadius: 6
+        }))
+      ];
+
+      const ctx = document.getElementById('fleetServicesChart').getContext('2d');
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: {
+                usePointStyle: true,
+                font: { weight: '700', size: 12 }
+              }
+            },
+            tooltip: {
+              backgroundColor: '#102a43',
+              titleFont: { weight: '800' },
+              padding: 10
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: '#102a43',
+                font: { weight: '600', size: 11 }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              ticks: {
+                stepSize: 1,
+                color: '#486581',
+                font: { weight: '600' }
+              },
+              grid: {
+                color: '#dceefa'
+              }
+            }
+          }
+        }
+      });
+
+      // Renderiza tabla resumen inferior
+      const unitTotals = {};
+      MOVILES.forEach((m) => (unitTotals[m] = 0));
+
+      tbody.innerHTML = sortedServices
+        .map((item) => {
+          MOVILES.forEach((m) => (unitTotals[m] += item.units[m]));
+          return `
+            <tr>
+              <td><strong>${item.service}</strong></td>
+              <td>${item.total}</td>
+              ${MOVILES.map((m) => `<td>${item.units[m]}</td>`).join('')}
+            </tr>
+          `;
+        })
+        .join('') + `
+          <tr>
+            <td>TOTAL DEL MES</td>
+            <td>${totalServicesInMonth}</td>
+            ${MOVILES.map((m) => `<td>${unitTotals[m]}</td>`).join('')}
+          </tr>
+        `;
+    }
+
+    function handleMonthChange() {
+      updateChartAndTable();
+    }
+
+    function resetToCurrentMonth() {
+      const currentYM = getCurrentYearMonth();
+      lastKnownMonth = currentYM;
+      document.getElementById('monthSelector').value = currentYM;
+      updateChartAndTable();
+      showToast(`Posicionada en el mes actual (${currentYM}).`);
+    }
+
+    // Comprueba cada minuto si cambió el mes calendario para avanzar automáticamente
+    function monitorMonthRollover() {
+      setInterval(() => {
+        const nowYM = getCurrentYearMonth();
+        if (nowYM !== lastKnownMonth) {
+          lastKnownMonth = nowYM;
+          document.getElementById('monthSelector').value = nowYM;
+          updateChartAndTable();
+          showToast(`Nuevo mes detectado: actualizado a ${nowYM}.`);
+        }
+      }, 60000);
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      const currentYM = getCurrentYearMonth();
+      lastKnownMonth = currentYM;
+      document.getElementById('monthSelector').value = currentYM;
+
+      const activeUrl = getActiveSheetsUrl();
+      if (activeUrl) {
+        document.getElementById('csvUrlInput').value = activeUrl;
+        updateChartAndTable();
+        loadCsvFromUrl(activeUrl, false);
+        setInterval(() => loadCsvFromUrl(getActiveSheetsUrl(), false), AUTO_REFRESH_MS);
+      } else {
+        document.getElementById('dataSourceBadge').innerHTML =
+          `<i class="fa-solid fa-table-cells"></i> Planilla_de_Combustible (Hoja 1 • 51 registros)`;
+        updateChartAndTable();
+      }
+
+      monitorMonthRollover();
+    });
+  </script>
+</body>
+</html>
